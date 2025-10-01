@@ -1,0 +1,10 @@
+# Ignore local scripts, git metadata and common OS files to keep build context small
+.git
+.gitignore
+build_and_push.sh
+run_container.sh
+.DS_Store
+node_modules
+*.log
+# ignore any raw large media you don't want copied
+assets/**/raw-media/

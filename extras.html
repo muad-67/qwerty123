@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extras and Interactive Elements</title>
+  <meta name="description" content="HTML5 extras: tables, quotes, code, details, dialog, progress, and meter.">
+  <link rel="canonical" href="https://username.github.io/html5-practical/extras.html">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="extras-page">
+  <header role="banner">
+    <h1>Extras and Interactive Elements</h1>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="media.html">Media</a></li>
+        <li><a href="extras.html" aria-current="page">Extras</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" role="main">
+    <article>
+      <section>
+        <h2>Table Example</h2>
+        <table aria-label="HTML5 Feature Support">
+          <caption>HTML5 Feature Support</caption>
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col">Supported</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-label="Feature">Audio</th>
+              <td data-label="Supported">Yes</td>
+            </tr>
+            <tr>
+              <th scope="row" data-label="Feature">Video</th>
+              <td data-label="Supported">Yes</td>
+            </tr>
+            <tr>
+              <th scope="row" data-label="Feature">Canvas</th>
+              <td data-label="Supported">Yes</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">Data as of <time datetime="2025-09-23">September 23, 2025</time></td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+      <section>
+        <h2>Blockquote Example</h2>
+        <blockquote cite="https://www.w3.org/TR/html52/">
+          <p>“HTML is the standard markup language for documents designed to be displayed in a web browser.”</p>
+          <footer>— <cite><a href="https://www.w3.org/TR/html52/">W3C HTML5 Specification</a></cite></footer>
+        </blockquote>
+      </section>
+      <section>
+        <h2>Interactive Elements</h2>
+        <details>
+          <summary>Reveal More Information</summary>
+          <p>This content is toggled without JavaScript, showcasing native HTML interactivity.</p>
+        </details>
+        <dialog open aria-label="Sample dialog box">
+          <p>This is an example of an open dialog box, styled for clarity.</p>
+        </dialog>
+        <!-- Task progress: keep native <progress> for assistive tech, show custom visual bar -->
+        <p class="progress-row" aria-hidden="false">
+          <strong>Task Progress:</strong>
+          <progress id="task-progress" value="75" max="100" aria-label="Task completion progress">75%</progress>
+          <span class="progress-visual" role="img" aria-hidden="true" style="--value:75%;">
+            <span class="fill" aria-hidden="true"></span>
+          </span>
+          <span class="progress-value" aria-hidden="true">75%</span>
+        </p>
+        <!-- Storage usage: native <meter> + custom visual -->
+        <p class="meter-row" aria-hidden="false">
+          <strong>Storage Usage:</strong>
+          <meter id="storage-meter" value="0.65" min="0" max="1" optimum="0.8" low="0.3" high="0.9" aria-label="Storage usage meter">65%</meter>
+          <span class="meter-visual" role="img" aria-hidden="true" style="--value:65%;">
+            <span class="fill" aria-hidden="true"></span>
+          </span>
+          <span class="meter-value" aria-hidden="true">65%</span>
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <p>&copy; 2025 Student Name.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1051 @@
+/* --------------------------------
+  Enhanced CSS for HTML5 Practical
+  Professional UI/UX with Refined Color Palette
+  -------------------------------- */
+
+/* 1. Design Tokens */
+:root {
+  /* Colors */
+  --bg: #eef2ff;              /* soft lavender background */
+  --bg-accent: linear-gradient(180deg, rgba(124,58,237,0.04) 0%, rgba(6,182,212,0.02) 50%, rgba(255,255,255,0.6) 100%);
+  --fg: #0b1220;              /* near-black for strong readable text */
+  --muted: #526276;           /* softened slate for secondary text */
+  --brand: #7c3aed;           /* vibrant violet for primary actions */
+  --brand-dark: #5b21b6;      /* deeper violet for emphasis */
+  --brand-contrast: #ffffff;  /* white for contrast on brand */
+  --accent: #06b6d4;          /* bright cyan accent for highlights */
+  --accent-2: #ff7ab6;        /* soft coral/pink secondary accent */
+  --success: #10b981;         /* emerald green for positive */
+  --warning: #f59e0b;         /* amber for warnings */
+  --glass: rgba(255,255,255,0.72);
+  --card-bg: rgba(255,255,255,0.7);
+  --shadow: rgba(14, 21, 30, 0.06);
+  --highlight: #f6f9ff;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* Font sizes */
+  --fs-h1: 2.5rem;
+  --fs-h2: 1.875rem;
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-tiny: 0.75rem;
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Shadows */
+  --shadow-sm: 0 6px 18px rgba(11,18,32,0.06);
+  --shadow-md: 0 10px 30px rgba(11,18,32,0.08);
+  --shadow-lg: 0 20px 48px rgba(11,18,32,0.10);
+
+  /* Transitions */
+  --transition-fast: 0.18s ease;
+  --transition-normal: 0.28s ease;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;            /* Deep slate background */
+    --fg: #f1f5f9;            /* Light slate for text */
+    --muted: #94a3b8;         /* Soft slate for secondary text */
+    --brand: #4f46e5;         /* Bright indigo for primary actions */
+    --brand-dark: #4338ca;    /* Darker indigo for hover/focus */
+    --brand-contrast: #0f172a; /* Dark slate for contrast */
+    --accent: #f43f5e;        /* Softer rose for highlights */
+    --success: #10b981;       /* Vibrant emerald for success */
+    --warning: #f59e0b;       /* Warm amber for warnings */
+    --shadow: #1e293b;        /* Dark slate for shadows */
+    --highlight: #1e293b;     /* Darker highlight for interactive elements */
+  }
+}
+
+/* 2. Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  background-image: var(--bg-accent), radial-gradient(circle at 10% 10%, rgba(124,58,237,0.04), transparent 20%);
+  background-attachment: fixed;
+  color: var(--fg);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 3. Typography */
+h1, h2, h3 {
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: var(--space-md);
+}
+
+/* tone down global h1 slightly for better layout balance */
+h1 {
+  font-size: clamp(1.8rem, 2.6vw, 2.6rem); /* smaller than before for improved UI/UX */
+  color: var(--brand-dark);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+}
+
+h3 {
+  font-size: var(--fs-h3);
+}
+
+p {
+  margin-bottom: var(--space-md);
+  color: var(--fg);
+}
+
+code, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  background: linear-gradient(180deg, rgba(15,23,42,0.02), rgba(255,255,255,0.4));
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  color: var(--fg);
+  border: 1px solid rgba(11,18,32,0.04);
+}
+
+/* 4. Media Elements */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+img:hover,
+video:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--shadow-lg);
+}
+
+audio {
+  width: 100%;
+  max-width: 360px;
+  margin: var(--space-lg) auto;
+  border-radius: var(--radius-sm);
+  filter: drop-shadow(var(--shadow-sm));
+  transition: filter var(--transition-fast);
+}
+
+audio:hover {
+  filter: drop-shadow(var(--shadow-md));
+}
+
+/* 5. Links */
+a {
+  color: var(--brand-dark);
+  text-decoration: none;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width var(--transition-fast);
+}
+a:hover::after,
+a:focus::after {
+  width: 100%;
+}
+a:hover,
+a:focus {
+  color: var(--brand);
+}
+
+/* 6. Layout */
+header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;                    /* large hero */
+  padding: 2.5rem 1.5rem;
+  margin: var(--space-lg) 0 var(--space-2xl) 0;
+  background: linear-gradient(180deg, rgba(91,33,182,0.98), rgba(124,58,237,0.92));
+  color: var(--brand-contrast);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+/* main header title — professional, balanced (replaces the very large faint background title) */
+header > h1 {
+  position: relative;
+  display: block;
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+  line-height: 1.12;
+  font-weight: 700;
+  color: var(--brand-contrast);
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+  text-align: center;
+  letter-spacing: -0.01em;
+  z-index: 3;
+  text-shadow: 0 4px 14px rgba(11,18,32,0.10);
+}
+
+/* ensure header nav still sits above the title area */
+header nav { z-index: 4; }
+
+/* center nav above the faint title */
+header nav {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+header nav ul {
+  list-style: none;
+  display: inline-flex;
+  gap: 3.5rem;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+}
+
+/* nav link styles (pill for active) */
+header nav a {
+  color: rgba(255,255,255,0.95);
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  background: transparent;
+  transition: background var(--transition-normal), color var(--transition-fast), transform var(--transition-fast);
+  box-shadow: none;
+}
+header nav a:hover,
+header nav a:focus {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,0.06);
+}
+
+/* active nav pill (matches screenshot Home pill) */
+header nav a[aria-current="page"] {
+  background: rgba(255,255,255,0.22);
+  color: var(--brand-dark);
+  font-weight: 700;
+  padding: 0.5rem 1.05rem;
+  box-shadow: 0 6px 18px rgba(11,18,32,0.08);
+}
+
+/* subtle roundness at top of page in screenshot effect */
+header::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -40%;
+  height: 40%;
+  background: radial-gradient(ellipse at 50% 100%, rgba(0,0,0,0.06), transparent 30%);
+  pointer-events: none;
+}
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+  background: transparent; /* keep page background, sections will appear on dark canvas */
+  color: #e6eefb;          /* light body text on dark canvas */
+}
+
+/* create a wide dark band that sits under the hero like the screenshot;
+   we use a pseudo-element on main to avoid changing document structure */
+main::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--space-3xl) + 4.5rem); /* visual spacing; fine-tune if needed */
+  z-index: 0;
+}
+
+/* section/layout content sits above the dark canvas */
+main article,
+main article > section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Section headings: violet title with pink left bar and small underline */
+section h2 {
+  color: var(--brand);
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  margin: 1.5rem 0 1rem;
+  padding-left: 0.875rem;
+  border-left: 6px solid var(--accent-2); /* pink left bar like screenshot */
+  position: relative;
+  display: inline-block;
+}
+
+/* small underline accent below heading */
+section h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.6rem;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  border-radius: 3px;
+}
+
+/* paragraph contrast and spacing for the dark canvas */
+main p {
+  color: rgba(230,238,251,0.95);
+  max-width: 1000px;
+}
+
+/* tweak figure/figcaption contrast on dark background */
+figcaption {
+  color: rgba(200,210,230,0.75);
+}
+
+/* ensure header children (nav/h1) don't collapse layout */
+header > nav ul li { margin: 0; }
+
+/* responsive adjustments */
+@media (max-width: 900px) {
+  header {
+    min-height: 180px;
+    padding: 1.75rem 1rem;
+  }
+  header > h1 { font-size: clamp(2.4rem, 10vw, 4.2rem); }
+  header nav ul { gap: 1.4rem; }
+  .right-bar { right: 8px; } /* keep right bar usable on narrower screens */
+}
+
+figure {
+  margin: var(--space-xl) 0;
+  text-align: center;
+}
+
+figcaption {
+  font-size: var(--fs-small);
+}
+
+/* small screens: hide bar to avoid covering content */
+@media (max-width: 640px) {
+  .right-bar {
+    display: none;
+  }
+}
+
+/* 7. Interactive Elements */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-xl) 0;
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+th, td {
+  padding: var(--space-md) var(--space-lg);
+  text-align: left;
+  border-bottom: 1px solid var(--shadow);
+}
+
+th {
+  background: var(--brand-dark);
+  color: var(--brand-contrast);
+  font-weight: 600;
+}
+
+tbody tr {
+  transition: background var(--transition-fast);
+}
+
+tbody tr:hover {
+  background: var(--highlight);
+}
+
+caption {
+  padding: var(--space-sm);
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+blockquote {
+  border-left: 6px solid var(--accent);
+  padding: var(--space-md) var(--space-lg);
+  margin: var(--space-xl) 0;
+  background: var(--highlight);
+  border-radius: var(--radius-sm);
+  font-style: italic;
+}
+
+blockquote footer {
+  font-size: var(--fs-small);
+  color: var(--muted);
+  margin-top: var(--space-sm);
+}
+
+details {
+  padding: var(--space-md);
+  background: var(--highlight);
+  border-radius: var(--radius-md);
+  margin: var(--space-lg) 0;
+  transition: background var(--transition-fast);
+}
+
+details[open] {
+  background: var(--bg);
+}
+
+details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--brand-dark);
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+}
+
+details summary:hover {
+  background: var(--shadow);
+}
+
+dialog {
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-xl);
+  background: var(--bg);
+  max-width: 500px;
+  width: 90%;
+}
+
+progress,
+meter {
+  width: 100%;
+  height: 1.2rem;
+  border-radius: var(--radius-sm);
+  background: var(--shadow);
+}
+
+progress::-webkit-progress-value,
+meter::-webkit-meter-optimum-value {
+  background: var(--success);
+  border-radius: var(--radius-sm);
+}
+
+progress::-webkit-progress-bar,
+meter::-webkit-meter-bar {
+  background: var(--shadow);
+  border-radius: var(--radius-sm);
+}
+
+meter::-webkit-meter-suboptimum-value {
+  background: var(--warning);
+}
+
+meter::-webkit-meter-even-less-good-value {
+  background: var(--accent);
+}
+
+/* Compact sizing & polish for the inline progress/meter rows (Task / Storage) */
+.progress-row,
+.meter-row {
+  /* keep layout but tighten spacing for a compact professional look */
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+  color: rgba(230,238,251,0.95);
+}
+
+/* slightly smaller label width to save horizontal space */
+.progress-row strong,
+.meter-row strong {
+  min-width: 6.5ch;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* native elements: limit width so they don't stretch full-width */
+.progress-row progress,
+.meter-row meter {
+  width: min(36%, 320px);    /* compact width */
+  max-width: 420px;
+  height: 10px;             /* match visual bar height */
+  border-radius: 999px;
+  background: rgba(11,18,32,0.10);
+  box-shadow: inset 0 -4px 10px rgba(2,6,23,0.25);
+  margin: 0;                /* inside the row keep consistent spacing */
+  vertical-align: middle;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* tighten the custom visual replica to match the native control */
+.progress-row .progress-visual,
+.meter-row .meter-visual {
+  width: min(36%, 320px);   /* same compact width as native */
+  height: 10px;
+  --track-height: 10px;
+}
+
+/* numeric label sits to the right but stays compact */
+.progress-value,
+.meter-value {
+  min-width: 2.8rem;
+  text-align: right;
+  color: var(--muted);
+  font-weight: 700;
+  margin-left: 0.5rem;
+}
+
+/* ensure native WebKit progress/meter visuals respect the smaller height and rounded ends */
+.progress-row progress::-webkit-progress-bar,
+.meter-row meter::-webkit-meter-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(11,18,32,0.10);
+}
+.progress-row progress::-webkit-progress-value {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 6px 18px rgba(6,10,20,0.25);
+}
+.meter-row meter::-webkit-meter-optimum-value,
+.meter-row meter::-webkit-meter-suboptimum-value,
+.meter-row meter::-webkit-meter-even-less-good-value {
+  height: 10px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(6,10,20,0.25);
+}
+
+/* responsive: make compact bars full width on very small screens */
+@media (max-width: 520px) {
+  .progress-row progress,
+  .meter-row meter,
+  .progress-row .progress-visual,
+  .meter-row .meter-visual {
+    width: 100%;
+  }
+  .progress-row strong,
+  .meter-row strong { min-width: 6ch; }
+  .progress-value,
+  .meter-value { min-width: 2.6rem; font-size: 0.92rem; }
+}
+
+/* 8. Aside and Footer */
+aside {
+  background: var(--highlight);
+  padding: var(--space-xl);
+  border-radius: var(--radius-md);
+  margin: var(--space-xl) auto;
+  max-width: 1080px;
+  border-left: 6px solid var(--brand);
+  box-shadow: var(--shadow-sm);
+}
+
+aside p {
+  color: var(--muted);
+}
+
+footer {
+  background: var(--highlight);
+  padding: var(--space-2xl) var(--space-md);
+  text-align: center;
+  color: var(--muted);
+  border-top: 2px solid var(--brand);
+  margin-top: var(--space-2xl);
+}
+
+footer address {
+  font-style: normal;
+  margin-top: var(--space-lg);
+  line-height: 1.8;
+}
+
+footer a {
+  color: var(--brand);
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
+/* 9. Accessibility */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* 10. Responsive Design */
+@media (min-width: 640px) {
+  body {
+    font-size: var(--fs-body);
+  }
+
+  header {
+    padding: var(--space-3xl) var(--space-xl);
+  }
+
+  nav ul {
+    gap: var(--space-2xl);
+  }
+
+  h1 {
+    font-size: 2.75rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  main {
+    padding: var(--space-xl);
+  }
+
+  h1 {
+    font-size: 3.25rem;
+  }
+
+  h2 {
+    font-size: 2.25rem;
+  }
+
+  nav a {
+    padding: var(--space-sm) var(--space-xl);
+  }
+}
+
+@media (min-width: 1280px) {
+  main {
+    max-width: 1200px;
+  }
+
+  h1 {
+    font-size: 3.5rem;
+  }
+}
+
+/* extras-page specific polish */
+.extras-page main {
+  padding-top: 2rem;               /* bring content up a little */
+  background: linear-gradient(180deg, rgba(6,10,20,0.02), rgba(6,10,20,0.06)); /* subtle overlay */
+}
+
+/* slightly more refined section heading for extras page */
+.extras-page section h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--brand);
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  margin: 1.5rem 0 1rem;
+  padding-left: 0.5rem;
+  position: relative;
+  border-left: none; /* disable the site-wide left bar for extras page headings to avoid double accents */
+}
+.extras-page section h2::before {
+  display: none; /* hide the extra decorative vertical bar */
+}
+
+/* Blockquote: card style with rounded left accent and thin decorative rule */
+.extras-page blockquote {
+  position: relative;
+  background: linear-gradient(180deg, rgba(8,12,20,0.72), rgba(8,12,20,0.62));
+  color: rgba(230,238,251,0.92);
+  padding: 1.6rem 1.6rem;
+  border-radius: 12px;
+  margin: 1rem 0 1.5rem;
+  box-shadow: 0 30px 60px rgba(2,6,23,0.55);
+  overflow: hidden;
+  border-left: 8px solid var(--accent-2);
+}
+.extras-page blockquote p {
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0 0 1.2rem 0;
+  color: rgba(230,238,251,0.95);
+  text-shadow: 0 2px 8px rgba(2,6,23,0.45);
+}
+/* thin decorative underline inside the quote */
+.extras-page blockquote::after {
+  content: '';
+  position: absolute;
+  left: 2rem;
+  right: 2rem;
+  bottom: 2.2rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  border-radius: 2px;
+  opacity: 0.95;
+}
+
+/* blockquote footer (credit) */
+.extras-page blockquote footer {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Details / summary: clean, subtle card */
+.extras-page details {
+  background: linear-gradient(180deg, rgba(6,10,20,0.7), rgba(6,10,20,0.6));
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  margin: 1rem 0;
+  box-shadow: 0 18px 36px rgba(2,6,23,0.45);
+}
+.extras-page details summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  color: var(--brand);
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.extras-page details summary::-webkit-details-marker { display: none; }
+.extras-page details summary::before {
+  content: "▾";
+  display: inline-block;
+  transform-origin: center;
+  transition: transform var(--transition-fast);
+  color: var (--accent);
+}
+.extras-page details[open] summary::before {
+  transform: rotate(-180deg);
+}
+
+/* Dialog: visually prominent but not intrusive (prevent overlap with following elements) */
+.extras-page dialog {
+  position: relative;       /* keep in document flow */
+  display: block;           /* ensure block layout so it pushes following content down */
+  clear: both;              /* avoid floats or inline overlaps */
+  z-index: 2;               /* keep above background but below fixed UI if any */
+  background: rgba(6,10,20,0.92);
+  color: rgba(230,238,251,0.95);
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  box-shadow: 0 30px 80px rgba(2,6,23,0.6);
+  margin: 1.25rem 0 1.6rem; /* extra bottom margin so the progress bar sits below */
+  border: none;
+  max-width: 720px;        /* slightly wider for readability */
+  width: 100%;
+}
+
+/* Progress and meter: modern rounded bars with gradient fill */
+.extras-page progress,
+.extras-page meter {
+  margin-top: 1.25rem;     /* ensure visual separation from dialog */
+  width: 100%;
+  height: 1rem;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 999px;
+  background: rgba(11,18,32,0.15);
+  box-shadow: inset 0 -3px 8px rgba(2,6,23,0.18);
+  margin: 1.25rem 0;       /* keep bottom spacing as well */
+}
+
+/* WebKit progress styling */
+.extras-page progress::-webkit-progress-bar {
+  background: rgba(11,18,32,0.12);
+  border-radius: 999px;
+}
+.extras-page progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 999px;
+}
+
+/* Firefox */
+.extras-page progress::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 999px;
+}
+
+/* Meter: use accent for "good" portion */
+.extras-page meter::-webkit-meter-bar {
+  background: rgba(11,18,32,0.12);
+  border-radius: 999px;
+}
+.extras-page meter::-webkit-meter-optimum-value {
+  background: linear-gradient(90deg, var(--success), #2dd4bf);
+  border-radius: 999px;
+}
+.extras-page meter::-webkit-meter-suboptimum-value { background: linear-gradient(90deg, var(--warning), #ffb020); }
+.extras-page meter::-webkit-meter-even-less-good-value { background: linear-gradient(90deg, var (--accent-2), var(--accent)); }
+
+/* small responsive tweaks so cards look balanced */
+@media (min-width: 980px) {
+  .extras-page blockquote { padding: 2rem 2.5rem; margin-left: 0; }
+  .extras-page details { padding: 1rem 1.25rem; }
+  .extras-page dialog { max-width: 640px; }
+}
+
+/* extras-page: polished table styles (updated to remove two-tone body colors) */
+.extras-page table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(8,12,20,0.92), rgba(6,10,20,0.88));
+  box-shadow: 0 24px 60px rgba(2,6,23,0.55);
+  color: rgba(230,238,251,0.95);
+  margin: 1rem 0 1.5rem;
+  display: block;
+  overflow-x: auto; /* ensure horizontal scroll when needed */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* caption - subtle and centered */
+.extras-page table caption {
+  padding: 1rem 1.25rem;
+  text-align: center;
+  font-weight: 600;
+  color: rgba(200,210,230,0.75);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+}
+
+/* header row: kept as a clear violet band but slightly softened */
+.extras-page table thead th {
+  background: linear-gradient(90deg, rgba(124,58,237,0.96), rgba(91,33,182,0.96));
+  color: var(--brand-contrast);
+  padding: 1.05rem 1.25rem;
+  text-align: left;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+/* unified body cells: use one dark background for all body cells */
+.extras-page table tbody td,
+.extras-page table tbody th {
+  padding: 0.92rem 1.25rem;
+  background: rgba(6,10,20,0.55); /* unified dark cell background */
+  color: rgba(230,238,251,0.95);
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  font-weight: 500;
+}
+
+/* row header accent: thin colored rule at left instead of full purple fill */
+.extras-page table tbody th {
+  background-clip: padding-box;
+  padding-left: 1.25rem; /* consistent with other cells */
+  font-weight: 600;
+  color: rgba(230,238,251,0.95);
+}
+
+/* subtle zebra striping (very muted) */
+.extras-page table tbody tr:nth-child(even) td,
+.extras-page table tbody tr:nth-child(even) th {
+  background: rgba(6,10,20,0.60);
+}
+
+/* hover highlight: gentle lift/shade */
+.extras-page table tbody tr:hover td,
+.extras-page table tbody tr:hover th {
+  background: linear-gradient(90deg, rgba(10,14,24,0.68), rgba(12,18,30,0.66));
+  transition: background var(--transition-fast);
+}
+
+/* tfoot: mirror caption style but slightly darker */
+.extras-page table tfoot td {
+  padding: 0.9rem 1.25rem;
+  color: rgba(180,190,210,0.85);
+  background: rgba(2,6,23,0.35);
+  font-size: 0.95rem;
+}
+
+/* responsive stacked layout for very small screens (keeps labels readable) */
+@media (max-width: 720px) {
+  .extras-page table thead { display: none; }
+  .extras-page table,
+  .extras-page table tbody,
+  .extras-page table tr,
+  .extras-page table td {
+    display: block;
+    width: 100%;
+  }
+  .extras-page table tr { margin-bottom: 0.75rem; border-radius: 8px; overflow: hidden; }
+  .extras-page table td {
+    padding: 0.65rem 0.85rem;
+    text-align: left;
+  }
+  .extras-page table td::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 700;
+    color: rgba(200,210,230,0.75);
+    margin-bottom: 0.35rem;
+  }
+}
+
+/* Accessibility helper — keep semantic elements reachable but visually hidden */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Compact, professional progress/meter visuals */
+.progress-row,
+.meter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.65rem 0;
+  font-size: 0.95rem;
+  color: rgba(230,238,251,0.95);
+}
+
+.progress-row strong,
+.meter-row strong { min-width: 8ch; color: var(--muted); font-weight:600; }
+
+/* visual track */
+.progress-visual,
+.meter-visual {
+  --track-height: 10px;
+  display: inline-block;
+  width: min(40%, 380px);
+  height: var(--track-height);
+  background: rgba(255,255,255,0.06);
+  border-radius: 999px;
+  box-shadow: inset 0 -4px 10px rgba(2,6,23,0.5);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow var(--transition-fast);
+}
+
+/* fill (animated) reads --value set inline on the wrapper element */
+.progress-visual .fill,
+.meter-visual .fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: inherit;
+  box-shadow: 0 6px 18px rgba(6,10,20,0.45);
+  transition: width 900ms cubic-bezier(.2,.9,.2,1), transform 220ms ease;
+  will-change: width, transform;
+}
+
+/* set fill width from custom property and add a subtle entrance */
+.progress-visual[style],
+.meter-visual[style] .fill {
+  width: 0%;
+}
+.progress-visual[style] .fill {
+  /* duplicate --value to animate; browsers compute inline var on :root scope */
+  width: var(--value, 0%);
+}
+
+/* hover / focus affordance */
+.progress-visual:hover,
+.meter-visual:hover,
+.progress-visual:focus,
+.meter-visual:focus {
+  box-shadow: inset 0 -6px 16px rgba(2,6,23,0.6), 0 8px 30px rgba(2,6,23,0.5);
+  transform: translateY(-2px);
+}
+.progress-visual:focus { outline: 3px solid rgba(6,182,212,0.12); outline-offset: 6px; }
+
+/* numeric label */
+.progress-value,
+.meter-value {
+  min-width: 3.2rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* make the visual bars smaller on small screens */
+@media (max-width: 720px) {
+  .progress-visual,
+  .meter-visual { width: 100%; }
+  .progress-row strong,
+  .meter-row strong { min-width: 7ch; }
+  .progress-value,
+  .meter-value { min-width: 3rem; font-size: 0.92rem; }
+}
+
+/* fallback/native styling remains for non-JS users but is visually hidden in our layout */
+/* NOTE: native progress/meter should be visible — removed the previous "clip/position absolute" rule
+   so the browser-native controls render and inherit the .extras-page styles above. */
+
+/* small animation delay so bars animate after paint for a nicer effect */
+.progress-visual .fill,
+.meter-visual .fill {
+  animation: fillIn 700ms cubic-bezier(.2,.9,.2,1) forwards;
+  animation-delay: 120ms;
+}
+@keyframes fillIn {
+  from { transform: translateX(-6%); opacity: 0.9; }
+  to   { transform: translateX(0); opacity: 1; }
+}
